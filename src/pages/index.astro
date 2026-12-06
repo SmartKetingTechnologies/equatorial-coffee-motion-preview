@@ -21,10 +21,10 @@ const whatsapp = 'https://wa.me/593999007008?text=Hola%20EQUATORIAL%20coffee%2C%
       <div class="header-inner wrap">
         <a class="brand" href="#inicio" aria-label="EQUATORIAL coffee, inicio"><img src={media('equatorial-logo.png')} alt="EQUATORIAL coffee" width="176" height="62" /></a>
         <nav class="desktop-nav" aria-label="Navegación principal">
-          <a href="#origen">Origen</a><a href="#presentaciones">El café</a><a href="#recorrido">Mi recorrido</a><a href="#preparacion">Preparación</a>
+          <a href="#origen">Origen</a><a href="#historia">La historia</a><a href="#presentaciones">El café</a><a href="#recorrido">Mi recorrido</a><a href="#preparacion">Preparación</a>
         </nav>
         <a class="header-cta" href={whatsapp} target="_blank" rel="noopener noreferrer">Hablemos <span aria-hidden="true">↗</span></a>
-        <details class="mobile-nav"><summary aria-label="Abrir menú">Menú <span aria-hidden="true">+</span></summary><nav aria-label="Navegación móvil"><a href="#origen">Origen</a><a href="#presentaciones">El café</a><a href="#recorrido">Mi recorrido</a><a href="#preparacion">Preparación</a><a href={whatsapp} target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a></nav></details>
+        <details class="mobile-nav"><summary aria-label="Abrir menú">Menú <span aria-hidden="true">+</span></summary><nav aria-label="Navegación móvil"><a href="#origen">Origen</a><a href="#historia">La historia</a><a href="#presentaciones">El café</a><a href="#recorrido">Mi recorrido</a><a href="#preparacion">Preparación</a><a href={whatsapp} target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a></nav></details>
       </div>
     </header>
 
@@ -72,6 +72,18 @@ const whatsapp = 'https://wa.me/593999007008?text=Hola%20EQUATORIAL%20coffee%2C%
             <dl class="origin-facts"><div><dt>Región</dt><dd>Intag, Imbabura</dd></div><div><dt>Altitud indicada</dt><dd>1.500 m s. n. m.</dd></div><div><dt>Proceso</dt><dd>Lavado</dd></div><div><dt>Variedades</dt><dd>Typica · Caturra · Bourbon</dd></div><div class="origin-taste"><dt>Notas de taza</dt><dd>Chocolate · caramelo · melcocha</dd></div></dl>
             <div class="origin-card-foot"><span>Un origen · un perfil</span><span>ECUADOR <b>↗</b></span></div>
           </div>
+        </div>
+      </section>
+
+      <section class="caramelo-section section-pad" id="historia" aria-labelledby="caramelo-title">
+        <div class="wrap caramelo-layout">
+          <div class="caramelo-copy" data-reveal>
+            <p class="eyebrow eyebrow-dark">La memoria que dio origen a esta historia</p>
+            <h2 id="caramelo-title">La Caramelo.<br /><em>Mi abuelita, mi comienzo.</em></h2>
+            <p>Mi abuelita fue la razón por la que empecé este camino del café. La recuerdo como La Caramelo. Aunque ya no está, su memoria permanece en EQUATORIAL y acompaña cada funda.</p>
+            <blockquote><span>El homenaje impreso en el empaque</span><p>“Este tueste es un homenaje a su legado: sabor intenso, recuerdos cálidos y el gusto de compartir.”</p></blockquote>
+          </div>
+          <figure class="caramelo-photo" data-reveal><img src={media('la-caramelo-package.jpg')} alt="Detalle del reverso de la funda EQUATORIAL: el retrato de La Caramelo y las palabras de homenaje a su legado." width="960" height="1280" loading="lazy" /></figure>
         </div>
       </section>
 
