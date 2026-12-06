@@ -2,29 +2,39 @@
 import '../styles/global.css';
 const base = import.meta.env.BASE_URL;
 const media = (file: string) => `${base.replace(/\/?$/, '/')}media/${file}`;
-const whatsapp = 'https://wa.me/593999007008?text=Hola%20EQUATORIAL%20coffee%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20presentaciones.';
+const phone = '593999007008';
+const whatsapp = 'https://wa.me/' + phone + '?text=' + encodeURIComponent('Hola EQUATORIAL coffee, quiero cotizar café para mi empresa.');
+const previewUrl = 'https://smartketingtechnologies.github.io/equatorial-coffee-motion-preview/';
+const structuredData = { '@context': 'https://schema.org', '@type': 'Organization', name: 'EQUATORIAL coffee', url: previewUrl, logo: new URL(media('equatorial-logo.png'), previewUrl).toString(), description: 'Café ecuatoriano de origen Intag para empresas y consumidores.' };
 ---
 <!doctype html>
 <html lang="es">
-  <head>
+    <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b1814" />
     <meta name="robots" content="noindex,nofollow" />
-    <meta name="description" content="EQUATORIAL coffee: café de Intag, Imbabura. Conoce el origen, el recorrido de aprendizaje y nuestras presentaciones." />
-    <title>EQUATORIAL coffee — De Intag, para cada taza</title>
+    <meta name="description" content="Café ecuatoriano de Intag para empresas en Quito y Ecuador. Cotizaciones de abastecimiento recurrente según consumo, presentación y disponibilidad." />
+    <title>Café de Intag para empresas | EQUATORIAL coffee</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Café de Intag para empresas | EQUATORIAL coffee" />
+    <meta property="og:description" content="Abastecimiento y cotizaciones de café de Intag para empresas. Consulta volumen, frecuencia y disponibilidad." />
+    <meta property="og:url" content={previewUrl} />
+    <meta property="og:image" content={new URL(media('cupping-training.webp'), previewUrl).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" as="image" href={media('bag-hero.webp')} fetchpriority="high" />
-  </head>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
+    </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
       <div class="header-inner wrap">
         <a class="brand" href="#inicio" aria-label="EQUATORIAL coffee, inicio"><img src={media('equatorial-logo.png')} alt="EQUATORIAL coffee" width="176" height="62" /></a>
         <nav class="desktop-nav" aria-label="Navegación principal">
-          <a href="#origen">Origen</a><a href="#historia">La historia</a><a href="#presentaciones">El café</a><a href="#recorrido">Mi recorrido</a><a href="#preparacion">Preparación</a>
+          <a href="#empresas">Empresas</a><a href="#presentaciones">Cafés</a><a href="#club">Club</a><a href="#regalos">Regalos</a><a href="#origen">Origen</a><a href="#contacto">Contacto</a>
         </nav>
-        <a class="header-cta" href={whatsapp} target="_blank" rel="noopener noreferrer">Hablemos <span aria-hidden="true">↗</span></a>
-        <details class="mobile-nav"><summary aria-label="Abrir menú">Menú <span aria-hidden="true">+</span></summary><nav aria-label="Navegación móvil"><a href="#origen">Origen</a><a href="#historia">La historia</a><a href="#presentaciones">El café</a><a href="#recorrido">Mi recorrido</a><a href="#preparacion">Preparación</a><a href={whatsapp} target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a></nav></details>
+        <a class="header-cta" href="#contacto">Café para mi empresa <span aria-hidden="true">↗</span></a>
+        <details class="mobile-nav"><summary aria-label="Abrir menú">Menú <span aria-hidden="true">+</span></summary><nav aria-label="Navegación móvil"><a href="#empresas">Empresas</a><a href="#presentaciones">Cafés</a><a href="#club">Club</a><a href="#regalos">Regalos</a><a href="#origen">Origen</a><a href="#global">Distribución</a><a href="#contacto">Contacto comercial</a></nav></details>
       </div>
     </header>
 
@@ -34,29 +44,58 @@ const whatsapp = 'https://wa.me/593999007008?text=Hola%20EQUATORIAL%20coffee%2C%
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <p class="eyebrow" data-enter>Intag · Imbabura · Ecuador</p>
-            <h1><span class="sr-only">De Intag, para cada taza.</span><span class="hero-title-visual" aria-hidden="true">De Intag,<br /><em>para cada taza.</em></span></h1>
-            <p class="hero-description" data-enter>Un café de origen ecuatoriano, presentado con el carácter cálido de Intag y una historia que se ha construido taza a taza.</p>
-            <div class="hero-actions" data-enter><a class="button button-light" href={whatsapp} target="_blank" rel="noopener noreferrer">Pedir por WhatsApp <span aria-hidden="true">↗</span></a><a class="text-link" href="#presentaciones">Ver presentaciones <span aria-hidden="true">↓</span></a></div>
-            <div class="hero-stats" data-enter><span><b>1.500</b><small>m s. n. m.</small></span><i aria-hidden="true"></i><span><b>333 g</b><small>presentación distintiva</small></span><i aria-hidden="true"></i><span><b>Intag</b><small>Imbabura</small></span></div>
+            <h1><span class="sr-only">Café de Intag para empresas</span><span class="hero-title-visual" aria-hidden="true">Café de Intag,<br /><em>para tu empresa.</em></span></h1>
+            <p class="hero-description" data-enter>Café ecuatoriano de origen Intag para oficinas, consultorios, hoteles y negocios. Cotizamos el abastecimiento según tu consumo; priorizamos espacios que ya cuentan con equipo de preparación.</p>
+            <div class="hero-actions" data-enter><a class="button button-light" href="#contacto">Café para mi empresa <span aria-hidden="true">↗</span></a><a class="text-link" href="#presentaciones">Descubrir nuestros cafés <span aria-hidden="true">↓</span></a></div>
+            <div class="hero-stats" data-enter><span><b>Intag</b><small>Imbabura, Ecuador</small></span><i aria-hidden="true"></i><span><b>Plan mensual</b><small>según consumo</small></span><i aria-hidden="true"></i><span><b>Grano o molido</b><small>según disponibilidad</small></span></div>
           </div>
           <figure class="hero-photo" data-parallax>
-            <img src={media('bag-hero.webp')} alt="Empaque EQUATORIAL coffee de 333 gramos sobre una roca en un paisaje verde." width="960" height="1280" fetchpriority="high" />
+            <img src={media('bag-hero.webp')} alt="Empaque EQUATORIAL coffee de 333 gramos en un paisaje verde de Intag." width="960" height="1280" fetchpriority="high" />
             <div class="photo-glow" aria-hidden="true"></div>
             <figcaption><span>Una taza con origen</span><b>Intag, Ecuador</b></figcaption>
             <span class="photo-index" aria-hidden="true">01 / ORIGEN</span>
           </figure>
         </div>
-        <div class="hero-bottom wrap"><span>Desde el paisaje de Intag</span><span class="scroll-cue"><i></i> Desliza para descubrir</span></div>
+        <div class="hero-bottom wrap"><span>Origen Intag · Imbabura</span><span class="scroll-cue"><i></i> Desliza para descubrir</span></div>
       </section>
 
-      <div class="ticker" aria-label="Origen Intag, Imbabura, Ecuador"><div class="ticker-track" aria-hidden="true"><span>Intag, Imbabura</span><b>✳</b><span>Café tostado</span><b>✳</b><span>En grano o molido</span><b>✳</b><span>333 gramos</span><b>✳</b><span>Intag, Imbabura</span><b>✳</b><span>Café tostado</span><b>✳</b><span>En grano o molido</span><b>✳</b><span>333 gramos</span><b>✳</b></div></div>
+      <div class="ticker" aria-label="Café de Intag para empresas"><div class="ticker-track" aria-hidden="true"><span>Origen Intag</span><b>✳</b><span>Planes mensuales</span><b>✳</b><span>Cotización a medida</span><b>✳</b><span>Según disponibilidad</span><b>✳</b><span>Origen Intag</span><b>✳</b><span>Planes mensuales</span><b>✳</b><span>Cotización a medida</span><b>✳</b><span>Según disponibilidad</span><b>✳</b></div></div>
 
-      <section class="certification-strip" id="certificaciones" aria-labelledby="certificaciones-title">
-        <div class="wrap certification-inner">
-          <div class="certification-intro"><p class="eyebrow eyebrow-dark">Confianza desde el origen</p><h2 id="certificaciones-title">Certificaciones orgánicas</h2></div>
-          <ul class="certification-markets" aria-label="Mercados de certificación orgánica"><li>Ecuador</li><li>Unión Europea</li><li>Estados Unidos</li><li>Japón</li></ul>
+      <section class="trust-strip" aria-label="Información comercial">
+        <div class="wrap trust-grid"><div><b>Origen</b><span>Intag, Imbabura</span></div><div><b>Facturación</b><span>Disponible para empresas</span></div><div><b>Abastecimiento</b><span>Planes según consumo</span></div><div><b>Disponibilidad</b><span>Se confirma al cotizar</span></div></div>
+      </section>
+
+      <section class="business-section section-pad" id="empresas">
+        <div class="wrap">
+          <div class="section-heading" data-reveal><div><p class="eyebrow eyebrow-dark">EQUATORIAL BUSINESS</p><h2>Abastecimiento<br /><em>para empresas.</em></h2></div><p>Café de Intag para espacios de trabajo y atención al público. Diseñamos la conversación comercial alrededor del consumo, la frecuencia y la presentación que necesita cada negocio.</p></div>
+          <div class="business-overview">
+            <article class="business-card" data-reveal><p class="eyebrow">Una propuesta que empieza por tu consumo</p><h3>Tu ritmo, tu volumen, una cotización clara.</h3><p>Conversamos sobre abastecimiento recurrente, formatos y frecuencia. Priorizamos establecimientos que ya cuentan con equipo de preparación; la disponibilidad y cobertura se confirman antes de cualquier compromiso.</p><a class="button button-light" href="#contacto" data-lead-service="empresa">Café para mi empresa <span aria-hidden="true">↗</span></a></article>
+            <div class="business-sectors" data-reveal><p class="eyebrow eyebrow-dark">Para conversar con</p><h3>Negocios que comparten café cada día.</h3><ul class="sector-list"><li>Oficinas</li><li>Laboratorios y centros médicos</li><li>Consultorios</li><li>Concesionarios</li><li>Hoteles</li><li>Comercios</li><li>Restaurantes y cafeterías</li></ul><p class="sector-note">La prioridad inicial son los espacios que ya disponen de equipos de preparación.</p></div>
+          </div>
+          <div class="plans-grid" aria-label="Beneficios del abastecimiento empresarial"><article class="plan-card" data-reveal><span>01</span><h3>Frecuencia acordada</h3><p>Consulta por planes de abastecimiento mensual y entregas programadas; se confirman según operación y disponibilidad.</p></article><article class="plan-card" data-reveal><span>02</span><h3>Volumen según consumo</h3><p>Dimensiona una referencia con tus datos reales antes de solicitar cotización.</p></article><article class="plan-card" data-reveal><span>03</span><h3>Orientación comercial</h3><p>Conversamos sobre presentaciones, molienda y consumo del equipo que ya tienes.</p></article></div>
+          <div class="calculator-card" id="calculadora" data-reveal><div class="calculator-intro"><p class="eyebrow eyebrow-dark">Calculadora de consumo</p><h3>Estima los kilos al mes.</h3><p>Ingresa tu receta y días de operación. No aplicamos una dosis predeterminada: el cálculo usa únicamente los datos que tú indiques.</p></div><form class="calculator-form" id="consumption-calculator"><label class="form-field">Tazas preparadas al día<input id="calc-cups" name="cups" type="number" min="1" step="1" inputmode="numeric" required /></label><label class="form-field">Días de operación al mes<input id="calc-days" name="days" type="number" min="1" max="31" step="1" inputmode="numeric" required /></label><label class="form-field">Gramos por taza, según tu receta<input id="calc-dose" name="dose" type="number" min="0.1" step="0.1" inputmode="decimal" required /></label><button class="button button-dark" type="button" id="calculate-consumption">Calcular consumo mensual</button></form><p class="calculator-result" id="calc-result" aria-live="polite">Completa los tres datos para ver una estimación.</p><a class="button button-dark calculator-quote" id="calc-quote-link" href="#contacto" data-lead-service="empresa" hidden>Solicitar cotización de este volumen <span aria-hidden="true">↗</span></a><small>Fórmula: tazas × días × gramos por taza ÷ 1.000. Es una estimación, no una cotización ni una confirmación de entrega.</small></div>
         </div>
       </section>
+
+      <section class="product-section section-pad" id="presentaciones">
+        <div class="wrap">
+          <div class="section-heading" data-reveal><div><p class="eyebrow eyebrow-dark">Elige tu ritmo</p><h2>Un mismo origen.<br /><em>Tu presentación.</em></h2></div><p>Café tostado en grano o molido. Tres tamaños para distintos momentos; disponibilidad y precio se confirman al consultar.</p></div>
+          <div class="product-layout">
+            <figure class="product-still" data-reveal><img src={media('collection-cups.webp')} alt="Empaques de EQUATORIAL coffee y tazas dispuestos para compartir." width="960" height="1280" loading="lazy" /><figcaption>Un ritual compartido, desde el primer aroma.</figcaption></figure>
+            <div class="product-list">
+              <article class="product-card" data-reveal><span class="product-number">01</span><div><h3>150 <small>g</small></h3><p>Para conocer el perfil de Intag.</p></div><span class="product-arrow" aria-hidden="true">↗</span></article>
+              <article class="product-card product-featured" data-reveal><span class="product-number">02</span><div><h3>333 <small>g</small></h3><p>Casi un tercio de kilo, pensado para compartir.</p></div><span class="product-arrow" aria-hidden="true">✳</span></article>
+              <article class="product-card" data-reveal><span class="product-number">03</span><div><h3>1 <small>kg</small></h3><p>Para quienes disfrutan el café con frecuencia.</p></div><span class="product-arrow" aria-hidden="true">↗</span></article>
+              <a class="button button-dark product-cta" href={whatsapp} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
+              <small class="price-note">Los precios impresos en las fotografías corresponden al empaque fotografiado; consulta el precio vigente.</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="unit-section club-section section-pad" id="club"><div class="wrap unit-layout"><div><p class="eyebrow eyebrow-dark">EQUATORIAL CLUB</p><h2>Café para<br /><em>tu ritual.</em></h2><p>Consulta las presentaciones disponibles y la posibilidad de pedidos recurrentes o entregas programadas. Cada solicitud se confirma según disponibilidad y cobertura.</p><a class="button button-dark" href="#contacto" data-lead-service="club">Consultar el Club <span aria-hidden="true">↗</span></a></div><div class="unit-note"><span>02 · CONSUMO PERSONAL</span><h3>Una pausa con origen.</h3><p>Grano o molido, según disponibilidad. Sin cobros ni suscripciones automáticas en esta vista previa.</p></div></div></section>
+
+      <section class="unit-section gifts-section section-pad" id="regalos"><div class="wrap unit-layout"><div><p class="eyebrow eyebrow-dark">EQUATORIAL GIFTS</p><h2>Regalos que<br /><em>cuentan origen.</em></h2><p>Regalos corporativos, cajas y experiencias bajo pedido. Cuéntanos la ocasión, cantidad y fecha para confirmar opciones y factibilidad antes de comprometer producción.</p><a class="button button-dark" href="#contacto" data-lead-service="regalos">Consultar regalos corporativos <span aria-hidden="true">↗</span></a></div><div class="unit-note"><span>03 · PRODUCCIÓN BAJO PEDIDO</span><h3>Personalización por conversación.</h3><p>La propuesta se confirma según disponibilidad, tiempos y requisitos aplicables.</p></div></div></section>
 
       <section class="origin section-pad" id="origen">
         <div class="wrap origin-layout">
@@ -90,21 +129,6 @@ const whatsapp = 'https://wa.me/593999007008?text=Hola%20EQUATORIAL%20coffee%2C%
         </div>
       </section>
 
-      <section class="product-section section-pad" id="presentaciones">
-        <div class="wrap">
-          <div class="section-heading" data-reveal><div><p class="eyebrow eyebrow-dark">Elige tu ritmo</p><h2>Un mismo origen.<br /><em>Tu presentación.</em></h2></div><p>Café tostado en grano o molido. Tres tamaños para distintos momentos; disponibilidad y precio se confirman al consultar.</p></div>
-          <div class="product-layout">
-            <figure class="product-still" data-reveal><img src={media('collection-cups.webp')} alt="Empaques de EQUATORIAL coffee y tazas dispuestos para compartir." width="960" height="1280" loading="lazy" /><figcaption>Un ritual compartido, desde el primer aroma.</figcaption></figure>
-            <div class="product-list">
-              <article class="product-card" data-reveal><span class="product-number">01</span><div><h3>150 <small>g</small></h3><p>Para conocer el perfil de Intag.</p></div><span class="product-arrow" aria-hidden="true">↗</span></article>
-              <article class="product-card product-featured" data-reveal><span class="product-number">02</span><div><h3>333 <small>g</small></h3><p>Casi un tercio de kilo, pensado para compartir.</p></div><span class="product-arrow" aria-hidden="true">✳</span></article>
-              <article class="product-card" data-reveal><span class="product-number">03</span><div><h3>1 <small>kg</small></h3><p>Para quienes disfrutan el café con frecuencia.</p></div><span class="product-arrow" aria-hidden="true">↗</span></article>
-              <a class="button button-dark product-cta" href={whatsapp} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
-              <small class="price-note">Los precios impresos en las fotografías corresponden al empaque fotografiado; consulta el precio vigente.</small>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section class="gallery-section section-pad">
         <div class="wrap">
@@ -139,13 +163,15 @@ const whatsapp = 'https://wa.me/593999007008?text=Hola%20EQUATORIAL%20coffee%2C%
         </div>
       </section>
 
-      <section class="closing-section">
+      <section class="unit-section global-section section-pad" id="global"><div class="wrap unit-layout"><div><p class="eyebrow">EQUATORIAL GLOBAL</p><h2>Alianzas para<br /><em>llegar más lejos.</em></h2><p>¿Eres distribuidor o importador? Recibimos consultas de alianzas y oportunidades internacionales para evaluar cada caso.</p><a class="button button-light" href="#contacto" data-lead-service="global">Hablar de distribución <span aria-hidden="true">↗</span></a></div><div class="unit-note"><span>04 · EXPLORACIÓN COMERCIAL</span><h3>Conversemos primero.</h3><p>Esta página no ofrece checkout, cotización logística validada ni envíos internacionales automáticos.</p></div></div></section>
+
+      <section class="closing-section" id="contacto">
         <div class="closing-backdrop" style={'--closing-img:url(' + media('bag-branch.webp') + ')'} aria-hidden="true"></div>
-        <div class="wrap closing-content" data-reveal><p class="eyebrow">Una taza comienza con una conversación</p><h2>¿Te preparamos<br />un café de <em>Intag?</em></h2><p>Consulta las presentaciones, la molienda y la disponibilidad actual directamente con EQUATORIAL coffee.</p><a class="button button-light" href={whatsapp} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <span aria-hidden="true">↗</span></a><small>El número enlazado figura en el empaque compartido por la marca.</small></div>
+        <div class="wrap closing-content" data-reveal><p class="eyebrow">Contacto comercial · WhatsApp</p><h2>Cuéntanos qué<br />necesitas de <em>Intag.</em></h2><p>Completa lo esencial. Se abrirá WhatsApp con un mensaje para revisar disponibilidad y responderte; no se guarda información en este sitio ni se confirma una compra.</p><form class="lead-form" id="lead-form"><label class="form-field">Me interesa<select name="service" id="lead-service" required><option value="empresa">Café para mi empresa</option><option value="club">EQUATORIAL CLUB</option><option value="regalos">EQUATORIAL GIFTS</option><option value="global">EQUATORIAL GLOBAL / distribución</option><option value="degustacion">Consultar una degustación</option></select></label><label class="form-field">Nombre<input name="name" autocomplete="name" required maxlength="80" /></label><label class="form-field">Empresa o establecimiento <span>(opcional)</span><input name="business" autocomplete="organization" maxlength="100" /></label><label class="form-field">Ciudad<input name="city" autocomplete="address-level2" required maxlength="80" /></label><label class="form-field">¿Ya tienes equipo de preparación?<select name="equipment"><option value="">Seleccionar (opcional)</option><option>Sí</option><option>No</option><option>Por confirmar</option></select></label><label class="form-field lead-message">Detalles o volumen estimado <span>(opcional)</span><textarea name="details" rows="3" maxlength="500" placeholder="Formato, frecuencia, cantidad u ocasión"></textarea></label><input type="hidden" name="estimate" id="lead-estimate" /><p class="form-consent">Al continuar, los datos se incluirán en un mensaje de WhatsApp que tú podrás revisar y enviar. Este sitio no almacena ni transmite el formulario a un servidor. No incluyas datos de pacientes.</p><button class="button button-light" type="submit">Continuar en WhatsApp <span aria-hidden="true">↗</span></button><small>El número que aparece en el empaque debe confirmarse como WhatsApp Business antes del lanzamiento. Cotizaciones, degustaciones y entregas sujetas a disponibilidad y requisitos aplicables.</small></form></div>
       </section>
     </main>
 
-    <footer class="site-footer"><div class="wrap footer-inner"><img src={media('equatorial-logo.png')} alt="EQUATORIAL coffee" width="176" height="62" loading="lazy" /><p>Intag · Imbabura · Ecuador</p><a href="#inicio">Volver arriba ↑</a><small>Vista previa independiente · no indexada</small></div></footer>
+    <footer class="site-footer"><div class="wrap footer-inner"><img src={media('equatorial-logo.png')} alt="EQUATORIAL coffee" width="176" height="62" loading="lazy" /><p>Intag · Imbabura · Ecuador</p><a href="#inicio">Volver arriba ↑</a><small>Vista previa independiente · no indexada · sin pagos ni pedidos automáticos</small></div></footer>
 
     <script>
       import { gsap } from 'gsap';
@@ -167,6 +193,35 @@ const whatsapp = 'https://wa.me/593999007008?text=Hola%20EQUATORIAL%20coffee%2C%
           gsap.from(node, { y: 34, autoAlpha: 0, duration: 0.85, ease: 'power3.out', scrollTrigger: { trigger: node, start: 'top 87%', once: true } });
         });
       }
+
+      const calcButton = document.querySelector('#calculate-consumption');
+      const calcResult = document.querySelector('#calc-result');
+      const calcLink = document.querySelector('#calc-quote-link');
+      const estimateField = document.querySelector('#lead-estimate');
+      calcButton?.addEventListener('click', () => {
+        const cups = Number(document.querySelector('#calc-cups')?.value);
+        const days = Number(document.querySelector('#calc-days')?.value);
+        const dose = Number(document.querySelector('#calc-dose')?.value);
+        if (!(cups > 0 && days > 0 && days <= 31 && dose > 0)) { calcResult.textContent = 'Revisa los tres valores para calcular.'; calcLink.hidden = true; return; }
+        const kg = cups * days * dose / 1000;
+        const formatted = new Intl.NumberFormat('es-EC', { maximumFractionDigits: 2 }).format(kg);
+        calcResult.textContent = 'Estimación: ' + formatted + ' kg al mes.';
+        estimateField.value = formatted + ' kg/mes (estimación indicada en la calculadora)';
+        calcLink.hidden = false;
+      });
+      document.querySelectorAll('[data-lead-service]').forEach((link) => link.addEventListener('click', () => {
+        const select = document.querySelector('#lead-service');
+        if (select) select.value = link.dataset.leadService;
+      }));
+      document.querySelector('#lead-form')?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        const labels = { empresa: 'Equatorial Business — empresa', club: 'Equatorial Club', regalos: 'Equatorial Gifts', global: 'Equatorial Global — distribución', degustacion: 'Consulta de degustación' };
+        const parts = ['Hola EQUATORIAL coffee, quiero información comercial.', 'Interés: ' + (labels[data.get('service')] || data.get('service')), 'Nombre: ' + data.get('name'), 'Empresa: ' + (data.get('business') || 'No indicada'), 'Ciudad: ' + data.get('city'), 'Equipo: ' + (data.get('equipment') || 'No indicado'), 'Detalles: ' + (data.get('details') || 'No indicados'), 'Consumo: ' + (data.get('estimate') || 'Sin estimación')];
+        window.open('https://wa.me/' + "593999007008" + '?text=' + encodeURIComponent(parts.join('\n')), '_blank', 'noopener,noreferrer');
+      });
 
       const videos = [...document.querySelectorAll('video[data-motion-video]')];
       if (videos.length && !prefersReduced && 'IntersectionObserver' in window) {
