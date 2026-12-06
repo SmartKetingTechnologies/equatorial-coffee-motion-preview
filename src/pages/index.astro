@@ -36,7 +36,7 @@ const whatsapp = 'https://wa.me/593999007008?text=Hola%20EQUATORIAL%20coffee%2C%
             <p class="eyebrow" data-enter>Intag · Imbabura · Ecuador</p>
             <h1><span class="sr-only">De Intag, para cada taza.</span><span class="hero-title-visual" aria-hidden="true">De Intag,<br /><em>para cada taza.</em></span></h1>
             <p class="hero-description" data-enter>Un café de origen ecuatoriano, presentado con el carácter cálido de Intag y una historia que se ha construido taza a taza.</p>
-            <div class="hero-actions" data-enter><a class="button button-light" href="#presentaciones">Descubre el café <span aria-hidden="true">↓</span></a><a class="text-link" href="#recorrido">Conoce el recorrido <span aria-hidden="true">↗</span></a></div>
+            <div class="hero-actions" data-enter><a class="button button-light" href={whatsapp} target="_blank" rel="noopener noreferrer">Pedir por WhatsApp <span aria-hidden="true">↗</span></a><a class="text-link" href="#presentaciones">Ver presentaciones <span aria-hidden="true">↓</span></a></div>
             <div class="hero-stats" data-enter><span><b>1.500</b><small>m s. n. m.</small></span><i aria-hidden="true"></i><span><b>333 g</b><small>presentación distintiva</small></span><i aria-hidden="true"></i><span><b>Intag</b><small>Imbabura</small></span></div>
           </div>
           <figure class="hero-photo" data-parallax>
@@ -50,6 +50,13 @@ const whatsapp = 'https://wa.me/593999007008?text=Hola%20EQUATORIAL%20coffee%2C%
       </section>
 
       <div class="ticker" aria-label="Origen Intag, Imbabura, Ecuador"><div class="ticker-track" aria-hidden="true"><span>Intag, Imbabura</span><b>✳</b><span>Café tostado</span><b>✳</b><span>En grano o molido</span><b>✳</b><span>333 gramos</span><b>✳</b><span>Intag, Imbabura</span><b>✳</b><span>Café tostado</span><b>✳</b><span>En grano o molido</span><b>✳</b><span>333 gramos</span><b>✳</b></div></div>
+
+      <section class="certification-strip" id="certificaciones" aria-labelledby="certificaciones-title">
+        <div class="wrap certification-inner">
+          <div class="certification-intro"><p class="eyebrow eyebrow-dark">Confianza desde el origen</p><h2 id="certificaciones-title">Certificaciones orgánicas</h2></div>
+          <ul class="certification-markets" aria-label="Mercados de certificación orgánica"><li>Ecuador</li><li>Unión Europea</li><li>Estados Unidos</li><li>Japón</li></ul>
+        </div>
+      </section>
 
       <section class="origin section-pad" id="origen">
         <div class="wrap origin-layout">
@@ -81,7 +88,6 @@ const whatsapp = 'https://wa.me/593999007008?text=Hola%20EQUATORIAL%20coffee%2C%
               <small class="price-note">Los precios impresos en las fotografías corresponden al empaque fotografiado; consulta el precio vigente.</small>
             </div>
           </div>
-          <aside class="number-note" data-reveal><span class="number-big">333</span><div><p class="eyebrow">Una medida con historia</p><h3>333 g: casi un tercio de kilo.</h3><p>En la numerología popular, el 3 repetido suele asociarse con creatividad y crecimiento. Es un simbolismo cultural, no una propiedad demostrada del café; para EQUATORIAL, es una presentación especial para compartir.</p></div></aside>
         </div>
       </section>
 
@@ -89,10 +95,10 @@ const whatsapp = 'https://wa.me/593999007008?text=Hola%20EQUATORIAL%20coffee%2C%
         <div class="wrap">
           <div class="section-heading gallery-heading" data-reveal><div><p class="eyebrow">El producto, en su entorno</p><h2>El café también<br /><em>se cuenta en imágenes.</em></h2></div><p>Fotografías compartidas por la marca: empaques, momentos y detalles del camino.</p></div>
           <div class="photo-grid">
-            <figure class="photo-card photo-tall" data-reveal><img src={media('bag-forest-detail.webp')} alt="Bolsa de café EQUATORIAL entre ramas y vegetación." width="960" height="1280" loading="lazy" /><figcaption><b>01</b><span>El empaque de 333 g, entre ramas y musgo.</span></figcaption></figure>
-            <figure class="photo-card photo-wide" data-reveal><img src={media('bag-branch.webp')} alt="Empaque de EQUATORIAL coffee junto a un árbol en un paisaje verde." width="960" height="1280" loading="lazy" /><figcaption><b>02</b><span>Un retrato del café y su paisaje verde.</span></figcaption></figure>
-            <figure class="photo-card" data-reveal><img src={media('bag-in-hand-outdoors.webp')} alt="Una mano sostiene el empaque de café EQUATORIAL al aire libre." width="960" height="1280" loading="lazy" /><figcaption><b>03</b><span>Una presentación lista para llevar.</span></figcaption></figure>
-            <figure class="photo-card" data-reveal><img src={media('bag-in-hand-room.webp')} alt="Una mano sostiene el empaque de EQUATORIAL coffee en un espacio de trabajo." width="960" height="1280" loading="lazy" /><figcaption><b>04</b><span>El empaque, en una pausa de trabajo.</span></figcaption></figure>
+            <figure class="photo-card photo-tall" data-reveal><img src={media('bag-forest-detail.webp')} alt="Bolsa de café EQUATORIAL entre ramas y vegetación." width="960" height="1280" loading="lazy" /></figure>
+            <figure class="photo-card photo-wide" data-reveal><img src={media('bag-branch.webp')} alt="Empaque de EQUATORIAL coffee junto a un árbol en un paisaje verde." width="960" height="1280" loading="lazy" /></figure>
+            <figure class="photo-card" data-reveal><img src={media('bag-in-hand-outdoors.webp')} alt="Una mano sostiene el empaque de café EQUATORIAL al aire libre." width="960" height="1280" loading="lazy" /></figure>
+            <figure class="photo-card" data-reveal><img src={media('bag-in-hand-room.webp')} alt="Una mano sostiene el empaque de EQUATORIAL coffee en un espacio de trabajo." width="960" height="1280" loading="lazy" /></figure>
           </div>
         </div>
       </section>
