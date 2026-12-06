@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 const base = import.meta.env.BASE_URL;
-const media = (file: string) => base + 'media/' + file;
+const media = (file: string) => `${base.replace(/\/?$/, '/')}media/${file}`;
 const whatsapp = 'https://wa.me/593999007008?text=Hola%20EQUATORIAL%20coffee%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20presentaciones.';
 ---
 <!doctype html>
